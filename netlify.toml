@@ -1,0 +1,13 @@
+# Netlify build for the static Vite SPA. `npm run build` writes the site to
+# `dist/` (see vite.config.js). The app uses HashRouter, so every route is
+# served from index.html and no SPA redirect rule is needed.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Required environment variables (Project configuration → Environment variables):
+#   VITE_SUPABASE_URL
+#   VITE_SUPABASE_ANON_KEY  or  VITE_SUPABASE_PUBLISHABLE_KEY

@@ -1,0 +1,27 @@
+# Netlify build for the static Vite SPA. `npm run build` writes the site to
+# `dist/` (see vite.config.js) and packages `dist/rubc-app-apk.zip`.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# HashRouter serves every route from index.html, so this fallback only covers a
+# direct request for a path that is not a real file.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Environment variables (Site configuration → Environment variables).
+# Only public values belong here: Vite inlines every VITE_* variable into the
+# static bundle, so anything set with that prefix is downloadable by anyone.
+#
+#   VITE_SUPABASE_URL
+#   VITE_SUPABASE_ANON_KEY  or  VITE_SUPABASE_PUBLISHABLE_KEY
+#   VITE_SUPABASE_AUTH_REDIRECT_URL  (optional, native/Capacitor builds only)
+#
+# Never add server credentials (SUPABASE_SERVICE_ROLE_KEY, SUPABASE_ACCESS_TOKEN,
+# Stripe secret keys) or a VITE_-prefixed service key: this site is static and
+# has no server code that needs them.
